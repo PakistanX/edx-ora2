@@ -696,6 +696,65 @@ class TestCourseStaff(XBlockHandlerTestCase):
         _, context = xblock.get_staff_path_and_context()
         self._verify_staff_assessment_context(context, False)
 
+    @scenario('data/peer_only_scenario.xml', user_id='Bob')
+    def test_grade_available_responses_without_staff_assessment(self, xblock):
+        """
+        An ORA without a staff assessment step (e.g. peer only) still shows the "Grade Available Responses"
+        panel, so staff can download all submissions, but without the staff grading form.
+        """
+        xblock.xmodule_runtime = self._create_mock_runtime(
+            xblock.scope_ids.usage_id, True, False, "Bob"
+        )
+        path, context = xblock.get_staff_path_and_context()
+        self._verify_staff_assessment_context(context, False)
+        self.assertEqual(json.loads(context['submissions_export_status_json'])['status'], 'none')
+        self.assertIn('download_all_submissions', context['submissions_export_download_url'])
+
+        html = xblock.render_assessment(path, context).body.decode('utf-8')
+        self.assertIn('button-staff-grading', html)
+        self.assertIn('openassessment__staff-grading', html)
+        self.assertIn('staff__grade__download', html)
+        self.assertNotIn('staff__grade__show-form', html)
+
+    @scenario('data/staff_grade_scenario.xml', user_id='Bob')
+    def test_grade_available_responses_with_staff_assessment(self, xblock):
+        """
+        An ORA with a staff assessment step shows both the download and the staff grading form.
+        """
+        xblock.xmodule_runtime = self._create_mock_runtime(
+            xblock.scope_ids.usage_id, True, False, "Bob"
+        )
+        path, context = xblock.get_staff_path_and_context()
+        html = xblock.render_assessment(path, context).body.decode('utf-8')
+        self.assertIn('button-staff-grading', html)
+        self.assertIn('staff__grade__download', html)
+        self.assertIn('staff__grade__show-form', html)
+
+    @scenario('data/peer_only_scenario.xml', user_id='Bob')
+    def test_download_all_submissions_without_staff_assessment(self, xblock):
+        """
+        Staff can export and download the submissions of an ORA without a staff assessment step.
+        """
+        xblock.xmodule_runtime = self._create_mock_runtime(
+            xblock.scope_ids.usage_id, True, False, 'Bob'
+        )
+        item = dict(STUDENT_ITEM, item_id=xblock.scope_ids.usage_id)
+        self._create_submission(dict(item, student_id='Bob'), {'parts': [{'text': u'Bob Answer'}]}, ['peer'])
+
+        with override_settings(MEDIA_ROOT=tempfile.mkdtemp()), \
+                patch('openassessment.fileupload.tasks.generate_submissions_export') as task, \
+                patch('openassessment.fileupload.submissions_export._get_usernames',
+                      return_value={'Bob': 'bob_ilmx'}):
+            resp = self.request(xblock, 'start_submissions_export', json.dumps({}), response_format='json')
+            self.assertTrue(resp['success'])
+            submissions_export.build_export(*task.delay.call_args[0])
+
+            response = xblock.download_all_submissions(webob.Request.blank('/'))
+            self.assertEqual(response.status_code, 200)
+            archive = zipfile.ZipFile(io.BytesIO(response.body))
+            self.assertEqual(archive.namelist(), ['bob_ilmx_response.txt'])
+            self.assertIn(u'Bob Answer', archive.read('bob_ilmx_response.txt').decode('utf-8'))
+
     @scenario('data/staff_grade_scenario.xml', user_id='Bob')
     def test_staff_assessment_form(self, xblock):
         """
