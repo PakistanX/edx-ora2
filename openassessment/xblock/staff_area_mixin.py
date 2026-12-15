@@ -158,7 +158,9 @@ class StaffAreaMixin:
             context.update(
                 self.get_staff_assessment_statistics_context(student_item["course_id"], student_item["item_id"])
             )
-            context.update(self.get_download_all_submissions_context())
+        # The "Grade Available Responses" panel is shown for every ORA (e.g. peer only) so staff can download
+        # all submissions; its staff grading form is only shown when staff assessment is required.
+        context.update(self.get_download_all_submissions_context())
 
         context['xblock_id'] = self.get_xblock_id()
         return path, context
