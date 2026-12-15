@@ -24,10 +24,11 @@
                 this.$el.empty();
                 var url = this.model.get(this.staff ? 'url_grade_available_responses' : 'url_base');
                 var rawValue = this.model.get(this.column.get('name'));
-                var staffAssessment = this.model.get('staff_assessment');
                 var formattedValue = this.formatter.fromRaw(rawValue, this.model);
                 var link = null;
-                if (itemViewEnabled && (!this.staff || (this.staff && staffAssessment))) {
+                // The staff column links to "Grade Available Responses" for every ORA, so staff can download
+                // all submissions even when the ORA has no staff assessment step (e.g. peer only).
+                if (itemViewEnabled) {
                     link = $('<a>', {
                         text: formattedValue,
                         title: this.title || formattedValue,

@@ -86,17 +86,20 @@ class TestOpenAssessment(XBlockHandlerTestCase):
         body_html = self._staff_assessment_view_helper(xblock)
         self.assertIn("openassessment__staff-area", body_html)
         self.assertIn("ui-staff__content", body_html)
-        self.assertNotIn("openassessment__staff-area-unavailable", body_html)
+        self.assertIn("staff__grade__download", body_html)
+        self.assertIn("staff__grade__show-form", body_html)
 
     @scenario('data/basic_scenario.xml')
     def test_staff_assessment_view_staff_assessment_not_configured(self, xblock):
         """OA XBlock returns some HTML for case if Staff Assessment is not configured.
 
-        View basic test for verifying auxiliary view which displays the staff grading area.
+        Without a staff assessment step the view still offers the download of all submissions,
+        but not the staff grading form.
         """
         body_html = self._staff_assessment_view_helper(xblock)
-        self.assertNotIn("ui-staff__content", body_html)
-        self.assertIn("openassessment__staff-area-unavailable", body_html)
+        self.assertIn("ui-staff__content", body_html)
+        self.assertIn("staff__grade__download", body_html)
+        self.assertNotIn("staff__grade__show-form", body_html)
 
     @scenario('data/basic_scenario.xml')
     def test_ora_blocks_listing_view(self, xblock):
