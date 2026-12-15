@@ -5,9 +5,7 @@
     <div class="wrapper--staff-toolbar">
         <button class="ui-staff__button button-staff-tools" aria-expanded="false" data-panel="openassessment__staff-tools">{% trans "Manage Individual Learners" %}</button>
         <button class="ui-staff__button button-staff-info" aria-expanded="false" data-panel="openassessment__staff-info">{% trans "View Assignment Statistics" %}</button>
-        {% if staff_assessment_required %}
-            <button class="ui-staff__button button-staff-grading" aria-expanded="false" data-panel="openassessment__staff-grading">{% trans "Grade Available Responses" %}</button>
-        {% endif %}
+        <button class="ui-staff__button button-staff-grading" aria-expanded="false" data-panel="openassessment__staff-grading">{% trans "Grade Available Responses" %}</button>
     </div>
 
     <div class="openassessment__staff-tools wrapper--staff-tools wrapper--ui-staff">
@@ -118,7 +116,6 @@
         </div>
     </div>
 
-    {% if staff_assessment_required %}
     <div class="openassessment__staff-grading wrapper--staff-grading wrapper--ui-staff">
         <div class="staff-grading ui-staff">
             <button class="ui-staff_close_button ui-staff__title"><span class="sr">{% trans "Close" %}</span> <span class="icon fa fa-close" aria-hidden="true"></span></button>
@@ -132,5 +129,4 @@
 
         </div>
     </div>
-    {% endif %}
 </div>

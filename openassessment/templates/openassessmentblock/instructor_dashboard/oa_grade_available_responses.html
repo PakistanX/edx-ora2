@@ -7,7 +7,6 @@
                 <h4 class="openassessment__title problem__header">{% trans title %}</h4>
             {% endif %}
 
-            {% if staff_assessment_required %}
             <div class="openassessment__staff-area">
                 <div class="openassessment__staff-grading wrapper--staff-grading">
                     <div class="staff-grading ui-staff">
@@ -21,11 +20,6 @@
                     </div>
                 </div>
             </div>
-            {% else %}
-                <div class="openassessment__staff-area-unavailable">
-                {% trans "Grade Available Responses is unavailable. This item is not configured for Staff Assessment." %}
-                </div>
-            {% endif %}
         </div>
     </div>
 </div>
