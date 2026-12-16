@@ -1212,14 +1212,6 @@ msgstr ""
 msgid "Grade Available Responses"
 msgstr "Grädé Àväïläßlé Réspönsés Ⱡ'σяєм ιρѕυм ∂σłσя ѕιт αмєт, ¢σηѕ#"
 
-#: templates/legacy/instructor_dashboard/oa_grade_available_responses.html
-msgid ""
-"Grade Available Responses is unavailable. This item is not configured for "
-"Staff Assessment."
-msgstr ""
-"Grädé Àväïläßlé Réspönsés ïs ünäväïläßlé. Thïs ïtém ïs nöt çönfïgüréd för "
-"Stäff Àsséssmént. Ⱡ'σяєм ιρѕυм ∂σłσя ѕιт αмєт, ¢ση#"
-
 #: templates/legacy/instructor_dashboard/oa_listing.html
 msgid "Please wait"
 msgstr "Pléäsé wäït Ⱡ'σяєм ιρѕυм ∂σłσя #"
