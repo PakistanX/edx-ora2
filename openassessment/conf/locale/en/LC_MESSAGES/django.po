@@ -968,12 +968,6 @@ msgstr ""
 msgid "Grade Available Responses"
 msgstr ""
 
-#: templates/legacy/instructor_dashboard/oa_grade_available_responses.html:26
-msgid ""
-"Grade Available Responses is unavailable. This item is not configured for "
-"Staff Assessment."
-msgstr ""
-
 #: templates/legacy/instructor_dashboard/oa_listing.html:6
 msgid "Please wait"
 msgstr ""

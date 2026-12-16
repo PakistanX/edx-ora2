@@ -196,6 +196,8 @@ class TestOpenAssessment(XBlockHandlerTestCase):
         self.assertIn("openassessment__staff-area", body_html)
         self.assertIn("ui-staff__content", body_html)
         self.assertNotIn("openassessment__staff-area-unavailable", body_html)
+        self.assertIn("staff__grade__download", body_html)
+        self.assertIn("staff__grade__show-form", body_html)
 
     @scenario('data/basic_scenario.xml')
     def test_staff_assessment_view_staff_assessment_not_configured(self, xblock):
@@ -204,8 +206,11 @@ class TestOpenAssessment(XBlockHandlerTestCase):
         View basic test for verifying auxiliary view which displays the staff grading area.
         """
         body_html = self._staff_assessment_view_helper(xblock)
-        self.assertNotIn("ui-staff__content", body_html)
-        self.assertIn("openassessment__staff-area-unavailable", body_html)
+        # ilmX: the panel is shown so staff can download all submissions, without the staff grading form.
+        self.assertIn("ui-staff__content", body_html)
+        self.assertIn("staff__grade__download", body_html)
+        self.assertNotIn("staff__grade__show-form", body_html)
+        self.assertNotIn("openassessment__staff-area-unavailable", body_html)
 
     @scenario('data/basic_scenario.xml')
     def test__create_ui_models(self, xblock):

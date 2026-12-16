@@ -1658,6 +1658,29 @@ class TestCourseStaff(XBlockHandlerTestCase):
         resp = self.request(xblock, 'render_staff_area', json.dumps({})).decode('utf-8')
         self.assertIn('staff__grade__download', resp)
         self.assertIn('Download All Submissions', resp)
+        self.assertIn('button-staff-grading', resp)
+        self.assertIn('staff__grade__show-form', resp)
+
+    @scenario('data/peer_only_scenario.xml', user_id='Bob')
+    def test_staff_area_download_all_submissions_without_staff_assessment(self, xblock):
+        """
+        ORAs without a staff assessment step (e.g. peer only) still show "Grade Available Responses" with the
+        download control, but not the staff grading form.
+        """
+        xblock.xmodule_runtime = self._create_mock_runtime(
+            xblock.scope_ids.usage_id, True, False, 'Bob'
+        )
+        __, context = xblock.get_staff_path_and_context()
+        self.assertFalse(context['staff_assessment_required'])
+        self.assertEqual(json.loads(context['submissions_export_status_json'])['status'], 'none')
+        self.assertIn('download_all_submissions', context['submissions_export_download_url'])
+
+        resp = self.request(xblock, 'render_staff_area', json.dumps({})).decode('utf-8')
+        self.assertIn('button-staff-grading', resp)
+        self.assertIn('openassessment__staff-grading', resp)
+        self.assertIn('staff__grade__download', resp)
+        self.assertNotIn('staff__grade__show-form', resp)
+        self.assertNotIn('button-enhanced-staff-grader', resp)
 
     def _setup_xblock_and_create_submission(self, xblock, anonymous_user_id='Bob', has_team=True, **kwargs):
         """

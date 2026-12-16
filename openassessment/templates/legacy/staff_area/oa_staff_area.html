@@ -21,6 +21,9 @@
                     <a href="{{enhanced_staff_grader_url}}" class="ui-staff__button button-enhanced-staff-grader button-enhanced-staff-grader-demo" aria-expanded="false">{% trans "Demo the new Grading Experience" %} <span class="icon fa fa-external-link" aria-hidden="true"></span></a>
                 {% endif %}
             {% endif %}
+        {% else %}
+            {% comment %} ilmX: shown for every ORA (e.g. peer only) so staff can download all submissions {% endcomment %}
+            <button class="ui-staff__button button-staff-grading" aria-expanded="false" data-panel="openassessment__staff-grading">{% trans "Grade Available Responses" %}</button>
         {% endif %}
         <a href="{{studio_edit_url}}" class="ui-staff__button button-staff-studio" aria-expanded="false" data-panel="openassessment__staff-studio">{% trans "View ORA in Studio" %}</a>
     </div>
@@ -144,7 +147,6 @@
         </div>
     </div>
 
-    {% if staff_assessment_required %}
     <div class="openassessment__staff-grading wrapper--staff-grading wrapper--ui-staff">
         <div class="staff-grading ui-staff">
             <button class="ui-staff_close_button ui-staff__title"><span class="sr">{% trans "Close" %}</span> <span class="icon fa fa-close" aria-hidden="true"></span></button>
@@ -158,7 +160,6 @@
 
         </div>
     </div>
-    {% endif %}
 
     <div class="openassessment__staff-area-dialog-confirm dialog-confirm">
         <p class="dialog-text"></p>

@@ -4,6 +4,7 @@
     {% include "legacy/staff_area/oa_staff_download_submissions.html" %}
 {% endif %}
 
+{% if staff_assessment_required %}
 <div class="staff__grade__control ui-slidable__container">
     <header class="staff__grade__header ui-slidable__control">
         <h3 class="staff__grade__title">
@@ -22,3 +23,4 @@
         </div>
     </div>
 </div>
+{% endif %}

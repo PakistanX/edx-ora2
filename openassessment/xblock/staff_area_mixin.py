@@ -167,7 +167,10 @@ class StaffAreaMixin:
             context.update(
                 self.get_staff_assessment_statistics_context(student_item["course_id"], student_item["item_id"])
             )
-            context.update(self.get_download_all_submissions_context())
+
+        # ilmX: the "Grade Available Responses" panel is shown for every ORA (e.g. peer only) so staff can download
+        # all submissions; its staff grading form is only shown when staff assessment is required.
+        context.update(self.get_download_all_submissions_context())
 
         # Include whether or not this is a team assignment
         context['is_team_assignment'] = self.is_team_assignment()
