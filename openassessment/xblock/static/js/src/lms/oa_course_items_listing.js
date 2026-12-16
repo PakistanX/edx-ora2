@@ -82,12 +82,13 @@ export class CourseItemsListingView {
       url: 'url_waiting_step_details',
     });
 
+    // ilmX: the staff column links to "Grade Available Responses" for every ORA, so staff can download all
+    // submissions even when the ORA has no staff assessment step (e.g. peer only).
     const StaffCell = AssessmentCell.extend({
       url: 'url_grade_available_responses',
-      type: 'staff_assessment',
       // Should be removed as a part of AU-617
       shouldShowLink() {
-        return this.model.get('team_assignment') || !esgEnabled;
+        return !this.model.get('staff_assessment') || this.model.get('team_assignment') || !esgEnabled;
       },
     });
 
