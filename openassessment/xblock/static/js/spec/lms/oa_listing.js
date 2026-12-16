@@ -297,6 +297,18 @@ describe("OpenAssessment.CourseItemsListingView", function() {
     });
 
 
+    it('links the staff field to grade available responses for every ORA', function() {
+        // ilmX: also for ORAs without a staff assessment step, so staff can download all submissions.
+        view.renderGrids(ora2responses);
+
+        var staffItems = $('.open-response-assessment-main-table td.renderable.staff');
+        expect(staffItems.length).toEqual(testData.length);
+
+        staffItems.each((_, item) => {
+            expect($(item).children('a').length).toEqual(1);
+        });
+    });
+
     describe('esg enchanced grade flag', function() {
         describe('is enabled', function() {
             var data = {
@@ -315,11 +327,14 @@ describe("OpenAssessment.CourseItemsListingView", function() {
 
             it('data context get parse correctly', () => expect(view.data).toEqual(data));
 
-            it ('staff column will not clickable', () => {
+            it ('staff column will not clickable for ORAs with staff assessment', () => {
+                // ilmX: ORAs without a staff assessment step still link to "Grade Available Responses"
+                // so staff can download all submissions.
                 var staffItems = $('.open-response-assessment-main-table td.renderable.staff');
+                expect(staffItems.length).toEqual(testData.length);
 
-                staffItems.each((_, item) => {
-                    expect(item.children.length).toEqual(0);
+                staffItems.each((index, item) => {
+                    expect(item.children.length).toEqual(testData[index].staff_assessment ? 0 : 1);
                 })
             });
 
