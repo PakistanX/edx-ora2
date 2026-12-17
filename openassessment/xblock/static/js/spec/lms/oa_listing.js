@@ -168,13 +168,14 @@ describe("OpenAssessment.CourseItemsListingView", function() {
             tds.push(td);
         });
 
+        // ilmX: the staff column links to "Grade Available Responses" for every ORA (to download all submissions).
         var expectedTds = [
             ["Vertical 1", '<a title="Test ORA 1">Test ORA 1</a>',
-                '2', '0', '1', '0', '1', '0', '0'],
+                '2', '0', '1', '0', '1', '<a title="0">0</a>', '0'],
             ["Vertical 2", '<a title="Test ORA 2">Test ORA 2</a>',
                 '8', '3', '0', '0', '0', '<a title="5">5</a>', '0'],
             ["Vertical 3", '<a title="Test ORA 3">Test ORA 3</a>',
-                '3', '0', '1', '0', '0', '0', '2']
+                '3', '0', '1', '0', '0', '<a title="0">0</a>', '2']
         ];
         expect(tds).toEqual(expectedTds);
     });
